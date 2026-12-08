@@ -4,13 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { signIn } from "next-auth/react";
-import { Caveat_Brush } from "next/font/google";
+import { Estonia, Julee } from "next/font/google";
 import { Eye, EyeClosed, Loader2 } from "lucide-react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-
 import {
   Card,
   CardContent,
@@ -22,7 +21,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 
-const caveatBrush = Caveat_Brush({
+const estonia = Estonia({
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const julee = Julee({
   weight: "400",
   subsets: ["latin"],
 });
@@ -49,10 +53,7 @@ export default function LoginPage() {
   const {
     register,
     handleSubmit,
-    formState: {
-      errors,
-      isSubmitting,
-    },
+    formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     mode: "onChange",
@@ -62,118 +63,112 @@ export default function LoginPage() {
     },
   });
 
- const onSubmit: SubmitHandler<LoginFormValues> = async (
-  data
-) => {
-  setServerError("");
+  const onSubmit: SubmitHandler<LoginFormValues> = async (data) => {
+    setServerError("");
 
-  try {
-    const result = await signIn("credentials", {
-      email: data.email.trim().toLowerCase(),
-      password: data.password,
-      redirect: false,
-    });
-
-    if (!result || result.error) {
-      setServerError("Invalid email or password.");
-
-      toast.error("Login failed", {
-        description: "Invalid email or password.",
+    try {
+      const result = await signIn("credentials", {
+        email: data.email.trim().toLowerCase(),
+        password: data.password,
+        redirect: false,
       });
 
-      return;
+      if (!result || result.error) {
+        setServerError("Invalid email or password.");
+
+        toast.error("Login failed", {
+          description: "Invalid email or password.",
+        });
+
+        return;
+      }
+
+      toast.success("Login successful!", {
+        description: "Welcome back to your memories.",
+      });
+
+      await router.push("/dashboard");
+    } catch (error) {
+      console.error("Login error:", error);
+
+      setServerError("Something went wrong. Please try again.");
+
+      toast.error("Something went wrong", {
+        description: "Please try again.",
+      });
     }
-
-    toast.success("Login successful!", {
-      description: "Welcome back to your memories.",
-    });
-
-    await router.push("/dashboard");
-  } catch (error) {
-    console.error("Login error:", error);
-
-    setServerError(
-      "Something went wrong. Please try again."
-    );
-
-    toast.error("Something went wrong", {
-      description: "Please try again.",
-    });
-  }
-};
+  };
 
   return (
     <main
       className="flex min-h-screen items-center justify-center px-5 py-12"
-      style={{ backgroundColor: "#FBEAE7" }}
+      style={{ backgroundColor: "#560319" }}
     >
       <div className="w-full max-w-sm">
-        {/* Heading */}
-        <div className="-translate-y-4 mb-5 text-center">
-          <p
-            className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.22em]"
-            style={{ color: "#B2456E" }}
-          >
-            Digital Album
-          </p>
 
-          <p
-            className={`${caveatBrush.className}  mx-auto mt-1 max-w-sm text-[16px] leading-tight`}
-            style={{ color: "#B2456E" }}
-          >
-            A place for all the memories
+        <div className="-translate-y-4 mb-5 text-center">
+          <p className={`${estonia.className} text-center text-5xl font-normal`}>
+            <span style={{ color: "#FFFFFF" }}>
+              Welcome back to
+            </span>
             <br />
-            you never want to forget
+            <span 
+            className={`${estonia.className} text-center text-6xl font-normal`}
+              style={{ color: "#F0CD75" }}>
+              Digital Album
+            </span>
           </p>
         </div>
 
-   
-        <div className="relative">       
+        <div className="group relative transition-transform duration-300 ease-out hover:-translate-y-2">
+
           <img
-            src="/stickers/flip_phone.png"
+            src="/stickers/digicam.png"
             alt=""
             aria-hidden="true"
-            className="absolute left-3 -top-5 z-20 w-20 -rotate-12"
+            className="absolute -left-4 -top-5 z-20 w-38 -rotate-12 sm:-left-8"
           />
 
-          {/* Login Card */}
           <Card
-            className="border-0 shadow-xl"
+            className="border border-[#914557] shadow-2xl transition-all duration-300"
             style={{
-              backgroundColor: "#FFFDFC",
-              boxShadow:
-                "0 20px 50px rgba(85, 38, 25, 0.10)",
+              backgroundColor: "#560319",
+              //boxShadow: "0 20px 50px rgba(0, 0, 0, 0.30)",
             }}
           >
-            <CardHeader className="px-7 pb-4 pt-7">
+            <CardHeader className="px-6 pb-2 pt-4">
+
               <CardTitle
-                className={`${caveatBrush.className} text-center text-4xl font-normal`}
-                style={{ color: "#552619" }}
+                className={`${estonia.className} text-center text-5xl font-normal`}
+                style={{ color: "#FFF1E2" }}
               >
-                Welcome back
+                Login
               </CardTitle>
 
               <CardDescription
-                className="mt-1 text-center text-xs"
-                style={{ color: "#8B665B" }}
+                className={`${estonia.className} mt-0 text-center text-2xl`}
+                style={{ color: "#F0CD75" }}
               >
                 Log in to continue to build your albums.
               </CardDescription>
+
             </CardHeader>
 
-            <CardContent className="px-7 pb-7">
+            <CardContent className="px-6 pb-7">
+
               <form
                 onSubmit={handleSubmit(onSubmit)}
-                className="space-y-5"
+                className="space-y-7"
                 noValidate
               >
-                {/* Email */}
-                <div className="space-y-2">
+
+                <div className="mx-auto w-full max-w-70 space-y-2">
+
                   <Label
                     htmlFor="email"
-                    className="text-sm font-medium text-[#552619]"
+                    className={`${julee.className} block text-left text-sm font-normal text-[#FFF1E2]`}
                   >
-                    Email
+                    Email:
                   </Label>
 
                   <Input
@@ -185,61 +180,63 @@ export default function LoginPage() {
                     aria-invalid={!!errors.email}
                     {...register("email")}
                     className={`
-                      h-11
-                      border-[#E8C9C3]
-                      bg-[#FBEAE7]
+                      ${julee.className}
+                      h-10 w-full rounded-none
+                      border-[#D9B5A6]
+                      bg-[#FFFDFC]
+                      text-[#560319]
                       shadow-none
                       placeholder:text-[#B9968D]
-                      focus-visible:ring-[#B2456E]
+                      focus-visible:ring-[#F0CD75]
                       ${
                         errors.email
-                          ? "border-[#E8A8B5] focus-visible:ring-[#C84B5E]"
-                          : ""
+                       ? "border-[#FF4D6A] shadow-[0_0_0_1px_#FF4D6A,0_0_14px_3px_rgba(255,77,106,0.75)] focus-visible:ring-[#FF4D6A]"
+                          : "border-[#D9B5A6] shadow-none"
                       }
                     `}
                   />
 
                   {errors.email && (
-                    <p className="text-xs text-[#C84B5E]">
+                    <p className={`${julee.className} text-left text-xs text-[#FFD0D5]`}>
                       {errors.email.message}
                     </p>
                   )}
+
                 </div>
 
-                {/* Password */}
-                <div className="space-y-2">
+                <div className="mx-auto w-full max-w-70 space-y-2">
+
                   <Label
                     htmlFor="password"
-                    className="text-sm font-medium text-[#552619]"
+                    className={`${julee.className} block text-left text-sm font-normal text-[#FFF1E2]`}
                   >
-                    Password
+                    Password:
                   </Label>
 
-                  <div className="relative">
+                  <div className="relative w-full">
+
                     <Input
                       id="password"
-                      type={
-                        showPassword
-                          ? "text"
-                          : "password"
-                      }
+                      type={showPassword ? "text" : "password"}
                       placeholder="Enter your password"
                       autoComplete="current-password"
                       disabled={isSubmitting}
                       aria-invalid={!!errors.password}
                       {...register("password")}
                       className={`
-                        h-11
-                        border-[#E8C9C3]
-                        bg-[#FBEAE7]
+                        ${julee.className}
+                        h-10 w-full rounded-none
+                        border-[#D9B5A6]
+                        bg-[#FFFDFC]
+                        text-[#560319]
                         pr-11
                         shadow-none
                         placeholder:text-[#B9968D]
-                        focus-visible:ring-[#B2456E]
+                        focus-visible:ring-[#F0CD75]
                         ${
                           errors.password
-                            ? "border-[#E8A8B5] focus-visible:ring-[#C84B5E]"
-                            : ""
+                           ? "border-[#FF4D6A] shadow-[0_0_0_1px_#FF4D6A,0_0_14px_3px_rgba(255,77,106,0.75)] focus-visible:ring-[#FF4D6A]"
+                            : "border-[#D9B5A6] shadow-none"
                         }
                       `}
                     />
@@ -247,17 +244,13 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={() =>
-                        setShowPassword(
-                          (current) => !current
-                        )
+                        setShowPassword((current) => !current)
                       }
                       disabled={isSubmitting}
                       aria-label={
-                        showPassword
-                          ? "Hide password"
-                          : "Show password"
+                        showPassword ? "Hide password" : "Show password"
                       }
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8B665B] transition hover:text-[#B2456E] disabled:opacity-50"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B1C32] transition hover:text-[#D9A514] disabled:opacity-50"
                     >
                       {showPassword ? (
                         <Eye className="h-4 w-4" />
@@ -268,51 +261,57 @@ export default function LoginPage() {
                   </div>
 
                   {errors.password && (
-                    <p className="text-xs text-[#C84B5E]">
+                    <p className={`${julee.className} text-left text-xs text-[#FFD0D5]`}>
                       {errors.password.message}
                     </p>
                   )}
-                </div>
+             </div>
 
-                {/* Server Error */}
                 {serverError && (
-                  <div className="rounded-lg border border-[#E8A8B5] bg-[#FBE0E4] px-4 py-3">
-                    <p className="text-sm text-[#9E3A55]">
+                  <div className="mx-auto w-full max-w-70 rounded-lg border border-[#E8A8B5] bg-[#7D263E] px-4 py-3">
+                    <p className={`${julee.className} text-sm text-[#FFF1E2]`}>
                       {serverError}
                     </p>
                   </div>
                 )}
 
-                {/* Submit Button */}
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="h-11 w-full rounded-lg text-sm font-medium text-white shadow-sm transition-all hover:opacity-90"
-                  style={{
-                    backgroundColor: "#B2456E",
-                  }}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Logging in...
-                    </>
-                  ) : (
-                    "Log in"
-                  )}
-                </Button>
+                <div className="flex justify-center">
+                  <Button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className={`
+                      ${julee.className}
+                      h-10 w-full max-w-70 rounded-none
+                      border border-[#D9A514]
+                      bg-transparent
+                      text-sm font-normal
+                      text-[#FFF1E2]
+                      shadow-none
+                      transition-all duration-300
+                      hover:bg-[#D9A514]
+                      hover:text-[#560319]
+                    `}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Logging in...
+                      </>
+                    ) : (
+                      "Log in"
+                    )}
+                  </Button>
+                </div>
               </form>
 
               {/* Register */}
-              <div className="mt-1 border-t border-[#EED9D5] pt-6 text-center">
-                <p className="text-[11px] text-[#8B665B]">
+              <div className="mt-4 text-center">
+                <p className={`${julee.className} text-[12px] text-[#E8C9B0]`}>
                   Don't have an account?{" "}
                   <Link
                     href="/register"
-                    className="font-semibold underline-offset-4 hover:underline"
-                    style={{
-                      color: "#B2456E",
-                    }}
+                    className="font-normal underline-offset-4 hover:underline"
+                    style={{ color: "#F0CD75" }}
                   >
                     Create one
                   </Link>
@@ -320,10 +319,8 @@ export default function LoginPage() {
               </div>
             </CardContent>
           </Card>
-        </div>
-
-        {/* Small footer */}
-        <p className="mt-6 text-center text-xs text-[#A47C72]">
+        </div>       
+        <p className={`${julee.className} mt-6 text-center text-xs text-[#E8C9B0]`}>
           Your memories, beautifully kept.
         </p>
       </div>
