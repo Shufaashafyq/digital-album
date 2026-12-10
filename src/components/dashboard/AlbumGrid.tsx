@@ -1,4 +1,15 @@
 import { AlbumCard } from "./AlbumCard";
+import { Caveat_Brush, Estonia } from "next/font/google";
+
+const caveatBrush = Caveat_Brush({
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const estonia = Estonia({
+  weight: "400",
+  subsets: ["latin"],
+});
 
 type Album = {
   id: string;
@@ -23,7 +34,7 @@ export function AlbumGrid({ albums }: AlbumGridProps) {
       {/* Albums heading */}
       <div className="mb-7">
         <h2
-          className="text-2xl font-semibold"
+          className={`${estonia.className} text-7xl`}
           style={{ color: "#552619" }}
         >
           Your Albums
