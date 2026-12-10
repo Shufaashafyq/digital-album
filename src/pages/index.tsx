@@ -19,7 +19,7 @@ const galleryFrames = [
     type: "vertical",
   },
   {
-    photo: "/welcome/pictures/85069.jpeg",
+    photo: "/welcome/pictures/85069.JPEG",
     frame: "/welcome/frames/frame3.png",
     type: "oval",
   },
@@ -32,12 +32,12 @@ const galleryFrames = [
 
 const sideFrames = [
   {
-    photo: "/welcome/pictures/84378.jpeg",
+    photo: "/welcome/pictures/84378.JPEG",
     frame: "/welcome/frames/frame2.png",
     type: "vertical",
   },
   {
-    photo: "/welcome/pictures/84405.jpeg",
+    photo: "/welcome/pictures/84405.JPEG",
     frame: "/welcome/frames/frame2.png",
     type: "vertical",
   },
